@@ -44,13 +44,12 @@ Inside the starter CLI:
 
 ## Branches & Chapter Checkpoints
 
-Each chapter is saved on its own branch so you can follow along from `main`, compare diffs (`git diff main..step-02-agent-loop`), or jump straight to any checkpoint:
+Each checkpoint is saved on its own branch so you can follow along from `main`, compare diffs (`git diff main..step-01-02-agent-loop`), or jump straight to any checkpoint:
 
 | Branch | What's Built |
 |---|---|
 | `main` *(default)* | Clean 3-file starter CLI (`src/config.ts`, `src/ui.ts`, `src/index.ts`) + AI onboarding (`AGENTS.md`, `GUIDE.md`) |
-| `step-01-llm-layer` | Raw `fetch()` LLM layer (`src/types.ts`, `src/llm.ts` — OpenAI-compatible + Anthropic `/v1/messages`) |
-| `step-02-agent-loop` | Building Block #1 — Agent Loop (`src/loop.ts` + starter `list_files` tool) |
+| `step-01-02-agent-loop` | Raw `fetch()` LLM layer (`src/types.ts`, `src/llm.ts` — OpenAI-compatible + Anthropic `/v1/messages`) + Building Block #1 — Agent Loop (`src/loop.ts` + starter `list_files` tool) |
 | `step-03-tools` | Building Block #2 — File & Shell Tools (`src/tools.ts`) |
 | `step-04-context` | Building Block #3 — Context Budgeting, Pruning & Compaction (`src/context.ts`) |
 | `step-05-memory` | Building Block #4 — Session Persistence & Project Memory (`src/memory.ts`) |
