@@ -277,7 +277,7 @@ function toAnthropicPayload(
   const payload: Record<string, unknown> = {
     model: config.model,
     max_tokens: config.maxTokens, // Required by Anthropic
-    temperature: config.temperature,
+    // Omit `temperature`: newer Claude models reject non-default values with HTTP 400.
     messages: anthropicMessages,
   };
 
