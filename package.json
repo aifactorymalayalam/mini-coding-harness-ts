@@ -1,5 +1,5 @@
 {
-  "name": "mini-coding-harness-starter",
+  "name": "mini-coding-harness-ts",
   "version": "1.0.0",
   "description": "Minimal plain-TypeScript starter kit for building a coding agent harness from scratch (AI Factory Malayalam).",
   "type": "module",
