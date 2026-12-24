@@ -1,0 +1,21 @@
+{
+  "name": "mini-coding-harness-starter",
+  "version": "1.0.0",
+  "description": "Minimal plain-TypeScript starter kit for building a coding agent harness from scratch (AI Factory Malayalam).",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node -e \"const { spawnSync } = require('node:child_process'); const r = spawnSync('tsx src/index.ts', { input: '/help\\n/exit\\n', encoding: 'utf8', shell: true }); if (r.status !== 0 || !r.stdout.includes('Available Commands:') || !r.stdout.includes('Goodbye!')) { console.error(r.stderr || r.stdout); process.exit(r.status || 1); } console.log('Smoke test passed');\"",
+    "verify": "npm run typecheck && npm run smoke"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
