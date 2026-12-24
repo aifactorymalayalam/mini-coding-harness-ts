@@ -27,8 +27,8 @@ This is a clean, minimal, **Claude-Code-style terminal CLI shell** written in **
 ## Quick Start
 
 ```bash
-git clone https://github.com/aifactorymalayalam/harness-engineering-ts.git
-cd harness-engineering-ts
+git clone https://github.com/aifactorymalayalam/mini-coding-harness-ts.git
+cd mini-coding-harness-ts
 npm install
 cp .env.example .env
 npm start
@@ -125,7 +125,7 @@ See [`GUIDE.md`](./GUIDE.md) for the complete **Step 0 → Step 8** onboarding r
 ## Project Structure (Clean Starter)
 
 ```text
-harness-engineering-ts/
+mini-coding-harness-ts/
 ├── AGENTS.md        # Project rules & architecture guide for coding agents
 ├── CLAUDE.md        # Pointer to AGENTS.md for Claude Code
 ├── GUIDE.md         # Step-by-step onboarding roadmap (Step 0 -> Step 8) & Coach Mode guide
