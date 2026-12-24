@@ -1,9 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-
-export interface AppConfig {
-  workspaceDir: string;
-}
+import type { HarnessConfig, Provider } from "./types.ts";
 
 /**
  * Tiny zero-dependency `.env` loader so viewers on Node 20/22/24
@@ -36,10 +33,45 @@ function loadDotEnv(filePath: string): void {
   }
 }
 
-export function loadConfig(): AppConfig {
+function parseNumber(value: string | undefined, fallback: number): number {
+  if (!value) return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+export function loadConfig(): HarnessConfig {
   loadDotEnv(resolve(process.cwd(), ".env"));
+
+  const rawProvider = process.env.LLM_PROVIDER?.trim().toLowerCase();
+  const rawBaseUrl = process.env.LLM_BASE_URL?.trim();
+
+  const provider: Provider =
+    rawProvider === "anthropic" || rawBaseUrl?.includes("api.anthropic.com")
+      ? "anthropic"
+      : "openai-compatible";
+
+  const defaultBaseUrl =
+    provider === "anthropic"
+      ? "https://api.anthropic.com/v1"
+      : "http://localhost:1234/v1";
+
+  const baseUrl = (rawBaseUrl || defaultBaseUrl).replace(/\/+$/, "");
+
+  const apiKey =
+    process.env.LLM_API_KEY?.trim() ||
+    (provider === "anthropic" ? "" : "lm-studio");
+
+  const model =
+    process.env.LLM_MODEL?.trim() ||
+    (provider === "anthropic" ? "claude-sonnet-4-5" : "qwen3-vl-8b");
 
   return {
     workspaceDir: process.cwd(),
+    provider,
+    baseUrl,
+    apiKey,
+    model,
+    temperature: parseNumber(process.env.LLM_TEMPERATURE, 0.2),
+    maxTokens: parseNumber(process.env.LLM_MAX_TOKENS, 2048),
   };
 }

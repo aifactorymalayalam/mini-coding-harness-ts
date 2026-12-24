@@ -1,17 +1,29 @@
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { loadConfig } from "./config.ts";
+import { callLLMWithRetry } from "./llm.ts";
+import type { Message } from "./types.ts";
 import {
   getPromptPrefix,
   printBanner,
   printError,
   printHelp,
+  printHistory,
   printInfo,
   printOutput,
+  printTurnMeta,
+  startSpinner,
 } from "./ui.ts";
+
+const SYSTEM_PROMPT = "You are a concise, helpful coding assistant.";
+
+function createInitialMessages(): Message[] {
+  return [{ role: "system", content: SYSTEM_PROMPT }];
+}
 
 async function main(): Promise<void> {
   const config = loadConfig();
+  let messages = createInitialMessages();
 
   printBanner(config);
 
@@ -49,15 +61,41 @@ async function main(): Promise<void> {
         continue;
       }
 
-      if (userInput === "/clear") {
-        console.clear();
-        printBanner(config);
+      if (userInput === "/history") {
+        printHistory(messages);
         rl.prompt();
         continue;
       }
 
-      // Minimal starter echo — next step is connecting our harness logic here
-      printOutput(`You entered: "${userInput}"`);
+      if (userInput === "/clear") {
+        messages = createInitialMessages();
+        console.clear();
+        printBanner(config);
+        printInfo("Conversation history cleared.");
+        rl.prompt();
+        continue;
+      }
+
+      // Starter baseline: ONE single LLM call (no Agent Loop, no Tools yet!)
+      // Next step (Building Block #1): replace this with `runAgentLoop()` in `src/loop.ts`.
+      messages.push({ role: "user", content: userInput });
+
+      const stopSpinner = startSpinner("Thinking");
+      try {
+        const res = await callLLMWithRetry(messages, config);
+        stopSpinner();
+
+        messages.push(res.assistantMessage);
+        printOutput(res.content || "(empty response)");
+        printTurnMeta(res.usage, res.finishReason);
+      } catch (err) {
+        stopSpinner();
+        // Roll back the failed user message so the user can retry cleanly
+        if (messages[messages.length - 1]?.role === "user") {
+          messages.pop();
+        }
+        printError(err instanceof Error ? err.message : String(err));
+      }
 
       rl.prompt();
     }
