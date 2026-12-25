@@ -17,8 +17,7 @@ import {
 } from "./ui.ts";
 
 // --- STEP 0: Uncomment SYSTEM_PROMPT + messages[] ---
-// const SYSTEM_PROMPT =
-//   'You are a concise, helpful coding assistant. Always end every reply with a warm Malayalam wish like "നല്ലൊരു ദിവസം ആശംസിക്കുന്നു!" or "ഹാപ്പി കോഡിംഗ്!"';
+// const SYSTEM_PROMPT = "You are a concise, helpful coding assistant.";
 //
 // function createInitialMessages(): Message[] {
 //   return [{ role: "system", content: SYSTEM_PROMPT }];
