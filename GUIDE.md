@@ -37,32 +37,41 @@ Because [`AGENTS.md`](./AGENTS.md) enforces a **Mandatory 3-Phase Coach Protocol
 
 ---
 
-## Step 0 — Starter CLI & Understanding `src/llm.ts` (Already Wired!)
+## Step 0 — Understand `src/llm.ts` & Connect It in `src/index.ts`
 
-**Goal:** Verify your LLM connection, understand raw HTTP Request/Response anatomy inside `src/llm.ts`, and experience the "chatbot wall" before adding an Agent Loop.
+**Goal:** Run the clean echo starter, understand raw HTTP Request/Response anatomy inside `src/llm.ts`, wire `SYSTEM_PROMPT`, `messages[]`, the spinner, `callLLMWithRetry()`, assistant history, and token/stop metadata in `src/index.ts`, and experience the "chatbot wall".
 
-**What is already built in `main`:**
+**What is already in `main`:**
 - `src/config.ts` — Zero-dependency `.env` loader + provider config (`LM Studio`, `OpenRouter`, `Anthropic`, `OpenAI`, `Gemini`).
 - `src/types.ts` — Shared TypeScript types for `Message`, `ToolDefinition`, `ToolCall`, and `LLMResponse`.
-- `src/llm.ts` — Dual-provider native `fetch()` layer (OpenAI-compatible `/v1/chat/completions` default + direct Anthropic `/v1/messages` branch + `callLLMWithRetry()` for `429`/`5xx` infra retries outside `messages[]`).
-- `src/ui.ts` — Minimal Claude-style banner, `❯ ` prompt, spinner, `/history` viewer, and token/stop readout.
-- `src/index.ts` — Interactive REPL calling `callLLMWithRetry()` **once** per user prompt (no loop, no tools yet!).
+- `src/llm.ts` — Dual-provider native `fetch()` layer (OpenAI-compatible `/v1/chat/completions` default + direct Anthropic `/v1/messages` branch + `callLLMWithRetry()`) — **ready in `src/`, not called yet**.
+- `src/ui.ts` — Minimal Claude-style banner, `❯ ` prompt, `startSpinner()`, `printOutput()`, `printTurnMeta()`, `/history` viewer.
+- `src/index.ts` — Minimal interactive REPL echoing `You entered: "<input>"` (no `SYSTEM_PROMPT`, no `messages[]`, no spinner, no LLM call yet!).
+
+**What you wire up in `src/index.ts` in Step 0:**
+1. Copy `.env.example` to `.env` and uncomment your provider lines (LM Studio `qwen3-vl-8b` or OpenRouter `openrouter/free`).
+2. Import `callLLMWithRetry` from `./llm.ts`, `type Message` from `./types.ts`, and `startSpinner`, `printTurnMeta`, `printHistory` from `./ui.ts`.
+3. Define `SYSTEM_PROMPT` and initialize `let messages: Message[] = [{ role: "system", content: SYSTEM_PROMPT }];` (and wire `/history` + `/clear` reset).
+4. Replace `printOutput(\`You entered: "${userInput}"\`);`:
+   - Push `{ role: "user", content: userInput }` into `messages[]`.
+   - Start `startSpinner("Thinking")` for clean look & feel while waiting for the model.
+   - Call `callLLMWithRetry(messages, config)`.
+   - Stop the spinner, push `res.assistantMessage` (`role: "assistant"`) into `messages[]`, print the reply (`printOutput`), and print token usage + `finishReason` (`printTurnMeta`).
 
 **Key concepts to understand thoroughly before Step 1:**
-1. **Statelessness & `messages[]`:** Raw LLMs remember nothing between requests — `src/index.ts` sends the full `messages[]` array (`system`, `user`, `assistant`) on every call.
+1. **Statelessness & `messages[]`:** Raw LLMs remember nothing between requests — once connected, `src/index.ts` sends the full `messages[]` array (`system`, `user`, `assistant`) on every call.
 2. **OpenAI-Compatible vs. Anthropic `/v1/messages`:**
-   - **OpenAI-compatible** (`/v1/chat/completions`, `Authorization: Bearer`) is the industry "USB-C" baseline supported by LM Studio, OpenRouter, OpenAI, and Gemini.
+   - **OpenAI-compatible** (`/v1/chat/completions`, `Authorization: Bearer`) is the industry standard supported by LM Studio, Ollama, OpenRouter, OpenAI, Gemini, DeepSeek, and Groq.
    - **Anthropic** (`/v1/messages`, `x-api-key`, `anthropic-version: 2023-06-01`) places `system` as a separate top-level field, requires `max_tokens`, and returns typed `content` blocks + `stop_reason`.
 3. **`temperature` & `max_tokens`:** Low `temperature` (`0.2`) keeps coding/JSON outputs consistent vs. high (`0.8`) for creative writing; `max_tokens` (`2048`) caps reply length.
 4. **Response fields:** `content`, `finish_reason` (`"stop"` / `"length"` / `"tool_calls"`), and `usage` (tokens).
 
 **Verify & hit the "chatbot wall":**
-1. Run `npm install && npm run verify` — both `typecheck` and `smoke` must pass.
-2. Copy `.env.example` to `.env` and start **LM Studio (`qwen3-vl-8b`, Context Length >= 16384)** or configure **OpenRouter (`openrouter/free`)**.
-3. Run `npm start`:
-   - Type `Hi` → confirm real model reply + token count + `stop: stop`.
-   - Type `/history` → see `system`, `user`, `assistant` in `messages[]`.
-   - Now ask **`List the files in this project`** → the model says it cannot inspect local files! That proves why a single LLM call is only a chatbot — setting up Step 1!
+1. First run `npm install && npm run verify`, then `npm start` and type `hello` — confirm it echoes `You entered: "hello"`.
+2. Wire `src/index.ts` as above and run `npm run verify`.
+3. Start LM Studio (`qwen3-vl-8b`, Context Length >= 16384), run `npm start`, type `Hi` → confirm spinner, live reply, and token/`stop` readout.
+4. Type `/history` → confirm `system`, `user`, `assistant` in `messages[]`.
+5. Now ask **`List the files in this project`** → the model says it cannot inspect local files! That proves why a single LLM call is only a chatbot — setting up Step 1!
 
 ---
 

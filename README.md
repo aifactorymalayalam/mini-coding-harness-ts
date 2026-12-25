@@ -4,7 +4,7 @@ Starter repository for the **AI Factory Malayalam** *Harness Engineering in Type
 
 > **How to use this repo:** Stay on **`main`** to build all 7 harness building blocks from scratch, checkout any **`step-XX-*`** branch to jump to a specific checkpoint, or run `git checkout complete` for the finished harness.
 
-This starter gives you a clean, minimal, **Claude-Code-style terminal CLI** with a working **zero-SDK `fetch()` LLM layer (`src/llm.ts`)** already wired — and **zero Agent Loop, zero Tools, and zero AI frameworks** — so we can jump straight into building all 7 Harness Engineering building blocks:
+This starter gives you a clean, minimal, **Claude-Code-style terminal CLI** plus a ready-to-use **zero-SDK `fetch()` LLM layer (`src/llm.ts`)** — **not connected in `src/index.ts` yet**, with **zero Agent Loop, zero Tools, and zero AI frameworks**. We connect the LLM together in Step 0, then build all 7 Harness Engineering building blocks:
 
 - **Building Block #1:** Agent Loop (`src/loop.ts`)
 - **Building Block #2:** Tools (`src/tools.ts`)
@@ -34,10 +34,8 @@ npm start
 ```
 
 Inside the starter CLI:
-- Type `"Hi"` at the `❯ ` prompt to verify your LLM connection live.
-- Type `/history` to inspect the raw `messages[]` array (`system`, `user`, `assistant`).
-- Try asking `"List the files in this project"` — notice it **cannot** inspect local files yet (that's the chatbot wall we break in Step 1!).
-- `/clear` — Clear the terminal screen and reset conversation history.
+- Type `"hello"` at the `❯ ` prompt — it simply echoes `You entered: "hello"` back (`src/llm.ts` is ready in `src/`, not called yet until Step 0!).
+- `/clear` — Clear the terminal screen.
 - `/help` — Show available commands.
 - `/exit` (or `Ctrl+C`) — Quit cleanly.
 
@@ -136,5 +134,5 @@ mini-coding-harness-ts/
     ├── types.ts     # Shared message, tool, and LLM response types
     ├── llm.ts       # Raw fetch() LLM layer (OpenAI-compatible + direct Anthropic /v1/messages)
     ├── ui.ts        # Minimal Claude-Code-style terminal banner, prompt, spinner & /history
-    └── index.ts     # Interactive terminal REPL (single LLM call — ready for Step 1 Agent Loop)
+    └── index.ts     # Interactive terminal REPL (echo starter — ready to wire src/llm.ts in Step 0!)
 ```

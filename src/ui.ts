@@ -44,7 +44,7 @@ export function printBanner(config: HarnessConfig): void {
   console.log(pad("Dir", config.workspaceDir));
   console.log(`${c.gray}╰${line}╯${c.reset}`);
   console.log(
-    `${c.dim}  Type a message to chat. Commands: /help  /history  /clear  /exit${c.reset}\n`
+    `${c.dim}  Type a message to start. Commands: /help  /clear  /exit${c.reset}\n`
   );
 }
 
@@ -126,8 +126,7 @@ export function printHistory(messages: Message[]): void {
 
 export function printHelp(): void {
   console.log(`\n${c.bold}Available Commands:${c.reset}`);
-  console.log(`  ${c.cyan}/help${c.reset}     Show this help menu`);
-  console.log(`  ${c.cyan}/history${c.reset}  Inspect the raw messages[] array sent to the LLM`);
-  console.log(`  ${c.cyan}/clear${c.reset}    Clear the terminal and reset conversation history`);
-  console.log(`  ${c.cyan}/exit${c.reset}     Quit the CLI (or press Ctrl+C)\n`);
+  console.log(`  ${c.cyan}/help${c.reset}   Show this help menu`);
+  console.log(`  ${c.cyan}/clear${c.reset}  Clear the terminal screen`);
+  console.log(`  ${c.cyan}/exit${c.reset}   Quit the CLI (or press Ctrl+C)\n`);
 }

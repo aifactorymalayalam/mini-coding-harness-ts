@@ -13,7 +13,7 @@ This repository is a step-by-step educational project for learning **Harness Eng
 
 This is a learning repository. Whenever the user asks to onboard (e.g. `"Onboard me"`), asks what is next, or asks to work on a step (e.g. `"Start Step 1"`, `"Implement Step 2"`), you **MUST** follow all three phases in order:
 
-- **Before starting:** Read the matching step in [`GUIDE.md`](./GUIDE.md) and inspect `src/` to verify current progress. Never guess the roadmap.
+- **Before starting:** Read the matching step in [`GUIDE.md`](./GUIDE.md) and inspect `src/` to verify current progress. Never guess the roadmap. If `src/index.ts` does not call `callLLMWithRetry()` yet, Step 0 comes before Step 1.
 - **Phase 1 — Explain & STOP (No file edits yet):**
   - Briefly explain **why** this step exists, the core concepts & data flow, and list the exact files you will create or edit.
   - **STOP** and ask: *"Ready for me to implement Step X?"*
@@ -33,12 +33,12 @@ This is a learning repository. Whenever the user asks to onboard (e.g. `"Onboard
 
 ## Architecture (1 File per Building Block)
 
-**Included in the starter (`main` — single-call LLM chatbot, zero loop/tools yet):**
+**Included in the starter (`main` — minimal echo CLI + ready `src/llm.ts`, not connected yet):**
 - `src/config.ts` — Zero-dependency `.env` loader & LLM provider config
 - `src/types.ts` — Shared message, tool, and response types
-- `src/llm.ts` — Raw `fetch()` LLM layer (OpenAI-compatible + direct Anthropic `/v1/messages` + infra retry wrapper)
+- `src/llm.ts` — Raw `fetch()` LLM layer (OpenAI-compatible + direct Anthropic `/v1/messages` + infra retry wrapper — ready to call)
 - `src/ui.ts` — Minimal Claude-style terminal banner, prompt, spinner, `/history` & output helpers
-- `src/index.ts` — Interactive terminal REPL (single LLM call per turn — ready to wire into `src/loop.ts`)
+- `src/index.ts` — Minimal interactive terminal REPL echoing user input (no `SYSTEM_PROMPT`, no `messages[]`, no LLM call yet until Step 0)
 
 **Built step-by-step during the tutorial (create only when working on that step):**
 - `src/loop.ts` — **Step 1 / Building Block #1:** Agent Loop (ReAct + safety guards)
