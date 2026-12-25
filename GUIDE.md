@@ -48,11 +48,11 @@ Because [`AGENTS.md`](./AGENTS.md) enforces a **Mandatory 3-Phase Coach Protocol
 - `src/ui.ts` — Minimal Claude-style banner, `❯ ` prompt, `startSpinner()`, `printOutput()`, `printTurnMeta()`, `/history` viewer.
 - `src/index.ts` — Minimal interactive REPL echoing `You entered: "<input>"` (no `SYSTEM_PROMPT`, no `messages[]`, no spinner, no LLM call yet!).
 
-**What you wire up in `src/index.ts` in Step 0:**
+**What you wire up in `src/index.ts` in Step 0 (already prepared as commented `STEP 0` blocks inside `src/index.ts` — just uncomment them!):**
 1. Copy `.env.example` to `.env` and uncomment your provider lines (LM Studio `qwen3-vl-8b` or OpenRouter `openrouter/free`).
-2. Import `callLLMWithRetry` from `./llm.ts`, `type Message` from `./types.ts`, and `startSpinner`, `printTurnMeta`, `printHistory` from `./ui.ts`.
-3. Define `SYSTEM_PROMPT` and initialize `let messages: Message[] = [{ role: "system", content: SYSTEM_PROMPT }];` (and wire `/history` + `/clear` reset).
-4. Replace `printOutput(\`You entered: "${userInput}"\`);`:
+2. Uncomment the `STEP 0` imports (`callLLMWithRetry`, `Message`, `startSpinner`, `printTurnMeta`, `printHistory`).
+3. Uncomment `SYSTEM_PROMPT` + `createInitialMessages()` + `let messages = createInitialMessages();` (plus `/history` and the `/clear` reset).
+4. Comment out `printOutput(\`You entered: "${userInput}"\`);` and uncomment the `STEP 0` LLM call block:
    - Push `{ role: "user", content: userInput }` into `messages[]`.
    - Start `startSpinner("Thinking")` for clean look & feel while waiting for the model.
    - Call `callLLMWithRetry(messages, config)`.

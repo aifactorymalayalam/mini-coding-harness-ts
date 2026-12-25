@@ -1,17 +1,31 @@
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { loadConfig } from "./config.ts";
+// --- STEP 0: Uncomment these imports to connect `src/llm.ts` ---
+// import { callLLMWithRetry } from "./llm.ts";
+// import type { Message } from "./types.ts";
 import {
   getPromptPrefix,
   printBanner,
   printError,
   printHelp,
+  // printHistory,
   printInfo,
   printOutput,
+  // printTurnMeta,
+  // startSpinner,
 } from "./ui.ts";
+
+// --- STEP 0: Uncomment SYSTEM_PROMPT + messages[] ---
+// const SYSTEM_PROMPT = "You are a concise, helpful coding assistant.";
+//
+// function createInitialMessages(): Message[] {
+//   return [{ role: "system", content: SYSTEM_PROMPT }];
+// }
 
 async function main(): Promise<void> {
   const config = loadConfig();
+  // let messages = createInitialMessages();
 
   printBanner(config);
 
@@ -49,18 +63,42 @@ async function main(): Promise<void> {
         continue;
       }
 
+      // --- STEP 0: Uncomment `/history` to inspect messages[] ---
+      // if (userInput === "/history") {
+      //   printHistory(messages);
+      //   rl.prompt();
+      //   continue;
+      // }
+
       if (userInput === "/clear") {
+        // messages = createInitialMessages();
         console.clear();
         printBanner(config);
         rl.prompt();
         continue;
       }
 
-      // Starter echo — `src/llm.ts` is ready in `src/`, not called here yet!
-      // Step 0 live build: define SYSTEM_PROMPT + messages[], push user input,
-      // show spinner, call `callLLMWithRetry()`, push assistant reply, and print
-      // response + token/stop metadata.
+      // Starter echo — comment out this line once you uncomment STEP 0 below!
       printOutput(`You entered: "${userInput}"`);
+
+      // --- STEP 0: Uncomment this block to call your LLM API ---
+      // messages.push({ role: "user", content: userInput });
+      //
+      // const stopSpinner = startSpinner("Thinking");
+      // try {
+      //   const res = await callLLMWithRetry(messages, config);
+      //   stopSpinner();
+      //
+      //   messages.push(res.assistantMessage);
+      //   printOutput(res.content || "(empty response)");
+      //   printTurnMeta(res.usage, res.finishReason);
+      // } catch (err) {
+      //   stopSpinner();
+      //   if (messages[messages.length - 1]?.role === "user") {
+      //     messages.pop();
+      //   }
+      //   printError(err instanceof Error ? err.message : String(err));
+      // }
 
       rl.prompt();
     }
