@@ -70,7 +70,7 @@ Best for following along with zero API cost, no rate limits, and live visibility
    - **8–16 GB RAM:** `qwen3-vl-8b` (Instruct) or `qwen3-8b`
    - **24–32 GB+ RAM:** `qwen3-coder-30b-a3b-instruct` (4-bit MLX on Apple Silicon / `Q4_K_M` GGUF)
 3. Load the model and set **Context Length** to **`16384`** (or higher — avoid leaving it on the `4096` default).
-4. Go to the **Developer** tab → click **Start Server** (runs at `http://localhost:1234/v1`).
+4. Go to the **Developer** tab → open **Server Settings** and switch **Require Authentication** **OFF** *(so you don't need an API token locally; if you keep it ON, create a token under **Manage Tokens** and paste it as `LLM_API_KEY`)* → click **Start Server** (runs at `http://127.0.0.1:1234/v1`).
 5. Ensure your `.env` has:
 
 ```env

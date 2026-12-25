@@ -248,7 +248,8 @@ You cannot improve a harness you cannot see inside. When an agent burns 15,000 t
 
 ## Troubleshooting Quick Reference
 
-- **LM Studio returns connection refused (`ECONNREFUSED`):** Open LM Studio → **Developer** tab → click **Start Server** and verify `LLM_BASE_URL=http://localhost:1234/v1` in `.env`.
+- **LM Studio returns connection refused (`ECONNREFUSED`):** Open LM Studio → **Developer** tab → click **Start Server** and verify `LLM_BASE_URL=http://127.0.0.1:1234/v1` in `.env`.
+- **LM Studio returns `401 Malformed LM Studio API token`:** Open LM Studio → **Developer** → **Server Settings** and switch **Require Authentication** **OFF**, and remove/comment out `LLM_API_KEY` in `.env` (or if you prefer auth ON, create a real `sk-lm-...` token under **Manage Tokens** and set `LLM_API_KEY`).
 - **Model stops mid-response or forgets tools in LM Studio:** Increase LM Studio's **Context Length** to at least **`16384`** (do not leave it on `4096`) and keep `LLM_TEMPERATURE=0.2`.
 - **OpenRouter returns `429 Too Many Requests`:** The base free tier is capped at 20 req/min and 50 req/day. Wait a minute, switch to LM Studio locally, or use a paid API key.
 - **TypeScript import error (`Cannot find module`):** Make sure relative imports include the `.ts` extension (e.g. `import { callLLM } from "./llm.ts"`).
