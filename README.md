@@ -74,9 +74,9 @@ Best for following along with zero API cost, no rate limits, and live visibility
 5. Ensure your `.env` has:
 
 ```env
-LLM_BASE_URL=http://localhost:1234/v1
-LLM_API_KEY=lm-studio
+LLM_BASE_URL=http://127.0.0.1:1234/v1
 LLM_MODEL=qwen3-vl-8b
+# LLM_API_KEY=  # Not needed locally unless "Require Authentication" is ON in LM Studio
 ```
 
 *(Replace `LLM_MODEL` with the exact API model identifier shown in LM Studio's Developer tab.)*

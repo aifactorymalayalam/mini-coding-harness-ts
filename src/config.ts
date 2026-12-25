@@ -57,9 +57,7 @@ export function loadConfig(): HarnessConfig {
 
   const baseUrl = (rawBaseUrl || defaultBaseUrl).replace(/\/+$/, "");
 
-  const apiKey =
-    process.env.LLM_API_KEY?.trim() ||
-    (provider === "anthropic" ? "" : "lm-studio");
+  const apiKey = process.env.LLM_API_KEY?.trim() || "";
 
   const model =
     process.env.LLM_MODEL?.trim() ||
